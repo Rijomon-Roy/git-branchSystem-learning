@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Divide Numbers</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 500px;
+        margin: 50px auto;
+        padding: 20px;
+      }
+      input {
+        padding: 8px;
+        margin: 5px;
+        width: 150px;
+      }
+      button {
+        padding: 8px 15px;
+        cursor: pointer;
+      }
+      .result {
+        margin-top: 20px;
+        font-size: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Number Division Calculator</h1>
+
+    <input type="number" id="dividend" placeholder="Enter dividend" />
+    <input type="number" id="divisor" placeholder="Enter divisor" />
+    <button onclick="divideNumbers()">Divide</button>
+
+    <div class="result" id="result"></div>
+
+    <script>
+      function divideNumbers() {
+        const dividend = parseFloat(document.getElementById("dividend").value);
+        const divisor = parseFloat(document.getElementById("divisor").value);
+
+        if (isNaN(dividend) || isNaN(divisor)) {
+          document.getElementById("result").textContent =
+            "Please enter valid numbers";
+          return;
+        }
+
+        if (divisor === 0) {
+          document.getElementById("result").textContent =
+            "Error: Cannot divide by zero";
+          return;
+        }
+
+        const result = dividend / divisor;
+        document.getElementById("result").textContent =
+          `${dividend} ÷ ${divisor} = ${result.toFixed(2)}`;
+      }
+    </script>
+  </body>
+</html>
